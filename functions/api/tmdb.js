@@ -6,11 +6,16 @@ export async function onRequestGet(context) {
 
   const url = new URL(request.url);
   const action = url.searchParams.get("action");
+  const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10) || 1);
   const baseUrl = "https://api.themoviedb.org/3";
   let tmdbUrl = "";
 
-  if (action === "trending") {
-    tmdbUrl = `${baseUrl}/trending/all/week?api_key=${encodeURIComponent(apiKey)}&language=en-US`;
+  if (action === "now_playing") {
+    tmdbUrl = `${baseUrl}/movie/now_playing?api_key=${encodeURIComponent(apiKey)}&language=en-US&page=${page}`;
+  } else if (action === "popular") {
+    tmdbUrl = `${baseUrl}/movie/popular?api_key=${encodeURIComponent(apiKey)}&language=en-US&page=${page}`;
+  } else if (action === "tv_popular") {
+    tmdbUrl = `${baseUrl}/tv/popular?api_key=${encodeURIComponent(apiKey)}&language=en-US&page=${page}`;
   } else if (action === "search") {
     const query = (url.searchParams.get("query") || "").trim();
     if (!query) {
@@ -18,7 +23,7 @@ export async function onRequestGet(context) {
         headers: { "Content-Type": "application/json" },
       });
     }
-    tmdbUrl = `${baseUrl}/search/multi?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(query)}&include_adult=false&language=en-US&page=1`;
+    tmdbUrl = `${baseUrl}/search/multi?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(query)}&include_adult=false&language=en-US&page=${page}`;
   } else if (action === "details") {
     const id = url.searchParams.get("id") || "";
     const type = url.searchParams.get("type") || "movie";
