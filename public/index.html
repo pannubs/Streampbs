@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Finder</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="home-link" class="logo">Stream Finder</h1>
+    <form id="search-form" class="search-form">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search movies or TV shows (e.g., Dune, Arcane)..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <section id="player-section" class="player-section hidden">
+      <div class="player-header">
+        <div>
+          <div class="title-row">
+            <h2 id="media-title"></h2>
+            <span id="media-type-badge" class="badge"></span>
+          </div>
+          <p class="meta">
+            <span>TMDB ID: <strong id="media-id"></strong></span>
+            <span>Release: <strong id="media-release"></strong></span>
+            <span>Rating: <strong id="media-rating"></strong></span>
+          </p>
+        </div>
+      </div>
+
+      <div id="tv-controls" class="tv-controls hidden">
+        <label>
+          Season
+          <select id="season-select"></select>
+        </label>
+        <label>
+          Episode
+          <select id="episode-select"></select>
+        </label>
+      </div>
+
+      <div class="iframe-wrapper">
+        <iframe
+          id="video-player"
+          src=""
+          title="Video Player"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          referrerpolicy="origin"
+        ></iframe>
+      </div>
+
+      <div class="server-bar">
+        <span class="server-label">Servers:</span>
+        <div id="server-buttons" class="server-buttons"></div>
+      </div>
+
+      <p id="media-overview" class="overview"></p>
+      <p id="player-notice" class="notice"></p>
+    </section>
+
+    <section>
+      <p id="status-message" class="status-message">Loading trending movies &amp; TV shows...</p>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
